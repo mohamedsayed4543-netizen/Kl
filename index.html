@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار المعلومات العامة 2026 — ببساطة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Cairo',sans-serif;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+#quiz-wrap{
+  direction:rtl;
+  text-align:right;
+  background:linear-gradient(160deg,#0f2027,#1a3a4a,#2c5364);
+  width:100%;
+  max-width:600px;
+  border-radius:20px;
+  overflow:hidden;
+  color:#fff;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+#header{
+  background:linear-gradient(135deg,#1a7a4a,#0f4c2a);
+  padding:20px;
+  text-align:center;
+}
+#header h1{
+  font-size:20px;
+  font-weight:900;
+  color:#fff;
+  text-shadow:0 2px 4px rgba(0,0,0,0.5);
+  line-height:1.5;
+}
+#header p{font-size:13px;color:#a8f0c6;margin-top:5px}
+#authors{
+  background:rgba(0,0,0,0.35);
+  padding:9px 16px;
+  text-align:center;
+  font-size:12px;
+  color:#f0c060;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+/* START SCREEN */
+#start-screen{padding:24px 20px;text-align:center}
+#start-screen h2{font-size:22px;font-weight:900;color:#f0c060;margin-bottom:12px}
+#start-screen>p{font-size:14px;color:#ccd;line-height:1.7;margin-bottom:16px}
+.info-box{
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:14px;
+  padding:14px 16px;
+  margin-bottom:18px;
+  text-align:right;
+}
+.info-box .row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:7px 0;
+  font-size:14px;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.info-box .row:last-child{border:none}
+.info-label{color:#aac}
+.info-val{color:#f0c060;font-weight:700}
+.btn-green{
+  display:block;
+  background:linear-gradient(135deg,#1a7a4a,#0d5c38);
+  color:#fff;
+  border:none;
+  padding:15px 32px;
+  border-radius:30px;
+  font-size:17px;
+  font-weight:700;
+  cursor:pointer;
+  width:100%;
+  font-family:'Cairo',sans-serif;
+  box-shadow:0 4px 18px rgba(26,122,74,0.5);
+  transition:transform 0.2s,box-shadow 0.2s;
+  text-decoration:none;
+  text-align:center;
+  margin-bottom:10px;
+}
+.btn-green:hover{transform:translateY(-2px);box-shadow:0 7px 24px rgba(26,122,74,0.7)}
+.btn-wa{
+  display:block;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:#fff;
+  border:none;
+  padding:13px 20px;
+  border-radius:30px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  width:100%;
+  font-family:'Cairo',sans-serif;
+  text-decoration:none;
+  text-align:center;
+  transition:transform 0.2s;
+  margin-top:8px;
+}
+.btn-wa:hover{transform:translateY(-1px)}
+/* QUIZ SCREEN */
+#quiz-screen{padding:18px;display:none}
+#progress-bar-wrap{
+  background:rgba(255,255,255,0.14);
+  border-radius:20px;
+  height:9px;
+  margin-bottom:12px;
+  overflow:hidden;
+}
+#progress-bar{
+  background:linear-gradient(90deg,#25d366,#f0c060);
+  height:100%;
+  border-radius:20px;
+  transition:width 0.4s;
+  width:2%;
+}
+#q-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+#q-num{font-size:13px;color:#aac;font-weight:700}
+#timer-wrap{position:relative;width:50px;height:50px}
+#timer-wrap svg{transform:rotate(-90deg)}
+#timer-text{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-size:14px;font-weight:900;color:#f0c060;
+}
+#q-text{
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.13);
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:14px;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.7;
+  min-height:80px;
+  color:#fff;
+}
+.opt{
+  display:block;width:100%;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:11px;
+  padding:13px 15px;
+  margin-bottom:9px;
+  color:#fff;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  text-align:right;
+  font-family:'Cairo',sans-serif;
+  transition:background 0.2s,border-color 0.2s;
+  line-height:1.5;
+}
+.opt:hover{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.28)}
+.opt.correct{background:rgba(26,122,74,0.5);border-color:#25d366;color:#a8f0c6}
+.opt.wrong{background:rgba(192,57,43,0.5);border-color:#e74c3c;color:#fcc}
+.opt:disabled{cursor:default}
+/* SCORE SCREEN */
+#score-screen{padding:24px 20px;text-align:center;display:none}
+#score-circle{
+  width:130px;height:130px;border-radius:50%;
+  border:5px solid #f0c060;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin:0 auto 18px;
+  background:rgba(0,0,0,0.35);
+}
+#score-num{font-size:36px;font-weight:900;color:#f0c060}
+#score-sub{font-size:13px;color:#aac}
+#score-msg{font-size:18px;font-weight:700;margin-bottom:8px;color:#fff}
+#score-detail{font-size:14px;color:#aac;margin-bottom:20px}
+.stat-row{display:flex;justify-content:space-around;margin-bottom:20px;gap:10px}
+.stat-box{
+  background:rgba(255,255,255,0.07);
+  border-radius:12px;
+  padding:12px 10px;
+  text-align:center;
+  flex:1;
+}
+.stat-val{font-size:22px;font-weight:900;color:#f0c060}
+.stat-lbl{font-size:12px;color:#aac;margin-top:4px}
+.btn-retry{
+  background:rgba(255,255,255,0.1);
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.2);
+  padding:13px 28px;
+  border-radius:30px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  width:100%;
+  margin-bottom:10px;
+  font-family:'Cairo',sans-serif;
+  transition:background 0.2s;
+}
+.btn-retry:hover{background:rgba(255,255,255,0.18)}
+/* AD FOOTER */
+#ad-footer{
+  background:rgba(0,0,0,0.45);
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding:18px 18px;
+  margin-top:10px;
+}
+#ad-footer p{font-size:13px;color:#ccd;line-height:1.8;margin-bottom:10px;text-align:center}
+#ad-footer strong{color:#f0c060}
+#ad-footer .big-text{font-size:16px;font-weight:900;color:#f0c060;text-align:center;margin-bottom:10px}
+/* FLOATING WA */
+#wa-float{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#25d366;
+  color:#fff;
+  border:none;
+  width:58px;height:58px;
+  border-radius:50%;
+  font-size:26px;
+  cursor:pointer;
+  box-shadow:0 4px 16px rgba(37,211,102,0.6);
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;
+  z-index:999;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 4px 16px rgba(37,211,102,0.6)}50%{box-shadow:0 4px 28px rgba(37,211,102,0.9)}}
+</style>
+</head>
+<body>
+
+<div id="quiz-wrap">
+
+  <div id="header">
+    <h1>🏆 اختبار المعلومات العامة 2026</h1>
+    <p>مسابقة معلم مساعد — جميع التخصصات</p>
+  </div>
+
+  <div id="authors">
+    📚 مقدم من صفحة <strong>ببساطة</strong> &nbsp;|&nbsp; إعداد: <strong>مستر محمد سيد</strong> &amp; <strong>مس نورهان إبراهيم</strong>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="start-screen">
+    <h2>🎯 اختبار محور المعلومات العامة</h2>
+    <p>أسئلة وردت فعلاً في اختبارات التنظيم والإدارة ومسابقات المعلمين السابقة</p>
+    <div class="info-box">
+      <div class="row"><span class="info-label">📌 عدد الأسئلة</span><span class="info-val">50 سؤال</span></div>
+      <div class="row"><span class="info-label">⏱️ وقت كل سؤال</span><span class="info-val">15 ثانية</span></div>
+      <div class="row"><span class="info-label">🏅 الدرجة الكاملة</span><span class="info-val">50 درجة</span></div>
+      <div class="row"><span class="info-label">📋 المحور</span><span class="info-val">المعلومات العامة</span></div>
+      <div class="row"><span class="info-label">💰 قيمة الاشتراك</span><span class="info-val">50 جنيه فقط</span></div>
+    </div>
+    <button class="btn-green" onclick="startQuiz()">▶ ابدأ الاختبار الآن</button>
+    <a class="btn-wa" href="https://wa.me/201505191893" target="_blank">
+      💬 للاشتراك في المعسكر — واتس 01505191893
+    </a>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen">
+    <div id="progress-bar-wrap"><div id="progress-bar"></div></div>
+    <div id="q-meta">
+      <span id="q-num">سؤال 1 من 50</span>
+      <div id="timer-wrap">
+        <svg width="50" height="50" viewBox="0 0 50 50">
+          <circle cx="25" cy="25" r="20" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="4"/>
+          <circle id="timer-arc" cx="25" cy="25" r="20" fill="none" stroke="#f0c060"
+            stroke-width="4" stroke-dasharray="125.6" stroke-dashoffset="0" stroke-linecap="round"/>
+        </svg>
+        <span id="timer-text">15</span>
+      </div>
+    </div>
+    <div id="q-text"></div>
+    <div id="options-wrap"></div>
+    <a class="btn-wa" href="https://wa.me/201505191893" target="_blank" style="margin-top:14px;font-size:12px;padding:9px">
+      💬 للمزيد من الاختبارات — واتس 01505191893
+    </a>
+  </div>
+
+  <!-- SCORE SCREEN -->
+  <div id="score-screen">
+    <div id="score-circle">
+      <div id="score-num">0</div>
+      <div id="score-sub">من 50</div>
+    </div>
+    <div id="score-msg"></div>
+    <div id="score-detail"></div>
+    <div class="stat-row">
+      <div class="stat-box"><div class="stat-val" id="st-correct">0</div><div class="stat-lbl">✅ صحيح</div></div>
+      <div class="stat-box"><div class="stat-val" id="st-wrong">0</div><div class="stat-lbl">❌ خطأ</div></div>
+      <div class="stat-box"><div class="stat-val" id="st-skip">0</div><div class="stat-lbl">⏩ انتهى وقته</div></div>
+    </div>
+    <button class="btn-retry" onclick="retryQuiz()">🔄 إعادة الاختبار</button>
+    <a class="btn-wa" href="https://wa.me/201505191893" target="_blank">💬 للمزيد من الاختبارات — واتس 01505191893</a>
+
+    <div id="ad-footer">
+      <div class="big-text">🎓 معسكر ببساطة</div>
+      <p>
+        للانضمام لمعسكر <strong>ببساطة</strong> الذي يحتوي على أكثر من
+        <strong>100 اختبار</strong> على جميع المحاور لجميع التخصصات
+      </p>
+      <p>
+        📱 تواصل واتس على: <strong>01505191893</strong><br>
+        💰 قيمة الاشتراك فقط: <strong>50 جنيه</strong>
+      </p>
+      <p>
+        📚 إعداد: <strong>مستر محمد سيد</strong> &amp; <strong>مس نورهان إبراهيم</strong><br>
+        مقدم من صفحة <strong>ببساطة</strong>
+      </p>
+      <a class="btn-wa" href="https://wa.me/201505191893" target="_blank">
+        📲 اضغط هنا للاشتراك في المعسكر الآن
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<!-- Floating WhatsApp -->
+<a id="wa-float" href="https://wa.me/201505191893" target="_blank" title="تواصل معنا على واتساب">
+  💬
+</a>
+
+<script>
+const questions=[
+  {q:"ما هي أكبر محطة لتوليد الكهرباء من طاقة الرياح في أفريقيا؟",opts:["محطة أسوان","محطة جبل الزيت بالبحر الأحمر","محطة بنبان","محطة العين السخنة"],ans:1},
+  {q:"أين تقع محطة بنبان لإنتاج الطاقة الشمسية في مصر؟",opts:["الجيزة","أسوان","سوهاج","قنا"],ans:1},
+  {q:"كم تبلغ السعة الإنتاجية اليومية لمحطة معالجة مياه بحر البقر؟",opts:["2 مليون م³","3.5 مليون م³","5.6 مليون م³","8 مليون م³"],ans:2},
+  {q:"أين تقع مدينة الأثاث العالمية الجديدة في مصر؟",opts:["الإسكندرية","المنصورة","دمياط","بورسعيد"],ans:2},
+  {q:"ما هو أكبر مشروع استزراع سمكي في الشرق الأوسط؟",opts:["مشروع الفيروز","بركة غليون بكفر الشيخ","بحيرة المنزلة","بحيرة إدكو"],ans:1},
+  {q:"أين تقع مدينة الجلود الجديدة في مصر؟",opts:["الإسماعيلية","العبور","الروبيكي بمدينة بدر","السادس من أكتوبر"],ans:2},
+  {q:"ما هي أول محافظة مصرية طُبقت فيها منظومة التأمين الصحي الشامل؟",opts:["القاهرة","الإسكندرية","بورسعيد","الجيزة"],ans:2},
+  {q:"ما هي البوابة الرقمية التي تجمع المناهج التعليمية والبحوث بمصر؟",opts:["بوابة التعليم","بنك المعرفة المصري EKB","منصة edX","بوابة الحوكمة"],ans:1},
+  {q:"كم عدد البوابات الفرعية داخل بنك المعرفة المصري؟",opts:["3","4","5","6"],ans:1},
+  {q:"متى تم تأسيس صندوق تحيا مصر؟",opts:["2012","2013","2014","2015"],ans:2},
+  {q:"كم يبلغ طول البرج الأيقوني في العاصمة الإدارية الجديدة؟",opts:["250 متر","320 متر","385 متر","450 متر"],ans:2},
+  {q:"كم عدد طوابق البرج الأيقوني بالعاصمة الإدارية؟",opts:["55","65","79","90"],ans:2},
+  {q:"ما هي أكبر محطة تبادلية لوسائل النقل في الشرق الأوسط؟",opts:["محطة مصر","محطة رمسيس","محطة عدلي منصور","محطة القاهرة"],ans:2},
+  {q:"ما هو المرجع الدستوري الحالي لجمهورية مصر العربية؟",opts:["دستور 2012","دستور 2013","دستور 2014","دستور 2016"],ans:2},
+  {q:"كم تبلغ مدة الرئاسة في مصر وفقاً للتعديلات الدستورية الأخيرة؟",opts:["4 سنوات","5 سنوات","6 سنوات","7 سنوات"],ans:2},
+  {q:"كم عدد أعضاء مجلس الشيوخ المصري؟",opts:["200","250","300","350"],ans:2},
+  {q:"ما هو السن القانوني للترشح لعضوية مجلس النواب المصري؟",opts:["21 سنة","25 سنة","30 سنة","35 سنة"],ans:1},
+  {q:"ما هو رقم قانون الطفل المصري الحالي؟",opts:["6 لسنة 1990","12 لسنة 1996","30 لسنة 2000","54 لسنة 2008"],ans:1},
+  {q:"ما هو رقم الخط الساخن لنجدة الطفل بمصر؟",opts:["123","16000","08008880000","19919"],ans:1},
+  {q:"متى وقعت مصر على الاتفاقية الدولية لحقوق الطفل؟",opts:["1985","1988","1990","1992"],ans:2},
+  {q:"ما هو التاريخ الذي يُحتفل فيه باليوم العالمي لحقوق الطفل؟",opts:["15 أكتوبر","20 نوفمبر","10 ديسمبر","1 يونيو"],ans:1},
+  {q:"ما النسبة الدستورية المخصصة للإنفاق على التعليم قبل الجامعي من الناتج القومي؟",opts:["1%","2%","3%","5%"],ans:2},
+  {q:"ما النسبة الدستورية المخصصة للإنفاق على البحث العلمي من الناتج القومي؟",opts:["0.5%","1%","2%","3%"],ans:1},
+  {q:"من هو رئيس المحكمة الدستورية العليا الذي تولى رئاسة مصر مؤقتاً عام 2013؟",opts:["عمر سليمان","عدلي منصور","صوفي أبو طالب","محمد نجيب"],ans:1},
+  {q:"ما هو التاريخ السنوي لليوم العالمي لمكافحة الفساد؟",opts:["9 ديسمبر","16 أكتوبر","20 نوفمبر","8 مارس"],ans:0},
+  {q:"من هو القائد الذي قاد الجيش المصري في معركة كفر الدوار 1882؟",opts:["محمد علي","إبراهيم باشا","أحمد عرابي","مصطفى كامل"],ans:2},
+  {q:"من هو أول رئيس لجمهورية مصر العربية بعد إلغاء الملكية؟",opts:["جمال عبد الناصر","محمد نجيب","أنور السادات","محمد علي"],ans:1},
+  {q:"في أي عام تم إلغاء الملكية وإعلان الجمهورية في مصر رسمياً؟",opts:["1952","1953","1954","1956"],ans:1},
+  {q:"متى تولى محمد علي باشا حكم مصر؟",opts:["1798","1801","1805","1811"],ans:2},
+  {q:"ما هي المعركة التي هزمت فيها مصر المغول (التتار)؟",opts:["معركة الريدانية","معركة حطين","معركة عين جالوت","معركة كفر الدوار"],ans:2},
+  {q:"متى تم افتتاح قناة السويس القديمة للملاحة الدولية لأول مرة؟",opts:["1856","1869","1875","1882"],ans:1},
+  {q:"من هو الرئيس المصري الذي أعلن قرار تأميم قناة السويس؟",opts:["محمد نجيب","محمد علي","جمال عبد الناصر","أنور السادات"],ans:2},
+  {q:"متى بدأت حرب أكتوبر المجيدة؟",opts:["6 أكتوبر 1972","6 أكتوبر 1973","10 أكتوبر 1973","15 أكتوبر 1973"],ans:1},
+  {q:"متى حصل الرئيس السادات على جائزة نوبل للسلام؟",opts:["1976","1977","1978","1979"],ans:2},
+  {q:"متى تم توقيع معاهدة السلام بين مصر وإسرائيل (كامب ديفيد)؟",opts:["1977","1978","1979","1980"],ans:2},
+  {q:"من هو مؤسس حزب الوفد وزعيم ثورة 1919؟",opts:["مصطفى كامل","محمد فريد","سعد زغلول","مصطفى النحاس"],ans:2},
+  {q:"ما هي القارة التي تُعد أصغر قارات العالم مساحة؟",opts:["أنتاركتيكا","أوروبا","أستراليا","أمريكا الجنوبية"],ans:2},
+  {q:"ما هي أكبر دولة عربية من حيث المساحة؟",opts:["مصر","السعودية","الجزائر","السودان"],ans:2},
+  {q:"ما هي أكبر المحافظات المصرية من حيث المساحة الإجمالية؟",opts:["مطروح","البحر الأحمر","الوادي الجديد","شمال سيناء"],ans:2},
+  {q:"ما هي أصغر المحافظات المصرية من حيث المساحة؟",opts:["الإسماعيلية","بورسعيد","الفيوم","دمياط"],ans:3},
+  {q:"ما هو الغاز الأكثر وفرة في الغلاف الجوي للأرض؟",opts:["الأكسجين","ثاني أكسيد الكربون","النيتروجين","الأرجون"],ans:2},
+  {q:"كم عدد الكروموسومات في الخلية البشرية العادية؟",opts:["23","44","46","48"],ans:2},
+  {q:"ما هو العضو المسؤول عن تخزين السكر الزائد (الجليكوجين) في جسم الإنسان؟",opts:["الكلى","الطحال","البنكرياس","الكبد"],ans:3},
+  {q:"أين تقع الغدة النخامية في جسم الإنسان؟",opts:["في الرقبة","في الصدر","في الدماغ أسفل المخ","في البطن"],ans:2},
+  {q:"ما هو المضيق المائي الذي يربط بين البحر المتوسط والمحيط الأطلنطي؟",opts:["مضيق هرمز","مضيق جبل طارق","مضيق باب المندب","مضيق ملقا"],ans:1},
+  {q:"ما هي القناة المائية التي تربط بين المحيط الهادي والمحيط الأطلنطي؟",opts:["قناة السويس","قناة بنما","قناة كورنث","قناة كيل"],ans:1},
+  {q:"أين يقع المقر الرئيسي لمنظمة الأغذية والزراعة (الفاو)؟",opts:["نيويورك","باريس","روما","جنيف"],ans:2},
+  {q:"متى تم إطلاق مبادرة حياة كريمة؟",opts:["2017","2018","2019","2020"],ans:2},
+  {q:"ما هي عاصمة السياحة العربية لعام 2023؟",opts:["الإسكندرية","دبي","الدوحة","الرياض"],ans:2},
+  {q:"كم عدد محطات مجمع بنبان الفرعية للطاقة الشمسية؟",opts:["20","25","32","40"],ans:2},
+  {q:"متى انطلق مشروع تبطين الترع في مصر؟",opts:["2018","2019","2020","2021"],ans:2}
+];
+
+let cur=0,score=0,correct=0,wrong=0,skip=0,timer=null,timeLeft=15,answered=false;
+
+function startQuiz(){
+  document.getElementById('start-screen').style.display='none';
+  document.getElementById('quiz-screen').style.display='block';
+  cur=0;score=0;correct=0;wrong=0;skip=0;
+  loadQ();
+}
+
+function loadQ(){
+  if(cur>=questions.length){showScore();return;}
+  answered=false;
+  const q=questions[cur];
+  document.getElementById('q-num').textContent='سؤال '+(cur+1)+' من 50';
+  document.getElementById('progress-bar').style.width=(((cur)/50)*100)+'%';
+  document.getElementById('q-text').textContent=q.q;
+  const wrap=document.getElementById('options-wrap');
+  wrap.innerHTML='';
+  const labels=['أ) ','ب) ','ج) ','د) '];
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt';
+    btn.textContent=labels[i]+o;
+    btn.onclick=()=>selectAns(i,btn);
+    wrap.appendChild(btn);
+  });
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timer);
+  timeLeft=15;
+  updateTimerUI();
+  timer=setInterval(()=>{
+    timeLeft--;
+    updateTimerUI();
+    if(timeLeft<=0){clearInterval(timer);timeOut();}
+  },1000);
+}
+
+function updateTimerUI(){
+  document.getElementById('timer-text').textContent=timeLeft;
+  const arc=document.getElementById('timer-arc');
+  const pct=timeLeft/15;
+  arc.style.stroke=timeLeft>5?'#f0c060':'#e74c3c';
+  arc.style.strokeDashoffset=(125.6*(1-pct));
+}
+
+function selectAns(idx,btn){
+  if(answered)return;
+  answered=true;
+  clearInterval(timer);
+  const q=questions[cur];
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  if(idx===q.ans){btn.classList.add('correct');score++;correct++;}
+  else{btn.classList.add('wrong');document.querySelectorAll('.opt')[q.ans].classList.add('correct');wrong++;}
+  setTimeout(()=>{cur++;loadQ();},1100);
+}
+
+function timeOut(){
+  if(answered)return;
+  answered=true;
+  skip++;
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  document.querySelectorAll('.opt')[questions[cur].ans].classList.add('correct');
+  setTimeout(()=>{cur++;loadQ();},1100);
+}
+
+function showScore(){
+  document.getElementById('quiz-screen').style.display='none';
+  document.getElementById('score-screen').style.display='block';
+  document.getElementById('progress-bar').style.width='100%';
+  document.getElementById('score-num').textContent=score;
+  document.getElementById('st-correct').textContent=correct;
+  document.getElementById('st-wrong').textContent=wrong;
+  document.getElementById('st-skip').textContent=skip;
+  const pct=Math.round((score/50)*100);
+  let msg='',detail='';
+  if(pct>=90){msg='🏆 ممتاز! أنت مؤهل تماماً للنجاح';detail='درجة رائعة، واصل المذاكرة';}
+  else if(pct>=75){msg='✅ جيد جداً! قريب من النجاح';detail='راجع النقاط التي أخطأت فيها';}
+  else if(pct>=60){msg='👍 جيد، لكن تحتاج مزيداً من المذاكرة';detail='انضم للمعسكر لتحسين درجتك';}
+  else{msg='📚 تحتاج مزيداً من الاستعداد';detail='معسكر ببساطة سيساعدك على النجاح بإذن الله';}
+  document.getElementById('score-msg').textContent=msg;
+  document.getElementById('score-detail').textContent=detail+' — نسبتك: '+pct+'%';
+}
+
+function retryQuiz(){
+  document.getElementById('score-screen').style.display='none';
+  startQuiz();
+}
+</script>
+</body>
+</html>
